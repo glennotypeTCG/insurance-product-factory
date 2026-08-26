@@ -1,0 +1,119 @@
+{
+  "product": {
+    "id": "riverfront-flood-cash",
+    "name": "Riverfront Flood Cash",
+    "positioning": "Fast cash when verified river flooding creates immediate deductible and revenue pressure.",
+    "policy_term": "12 months"
+  },
+  "risk": {
+    "financial_loss": "Immediate cash-flow loss from commercial flood deductible, cleanup cost, and short revenue interruption.",
+    "trigger": {
+      "definition": "Flood depth at the insured location reaches or exceeds 18 inches as measured by the named USGS river gauge.",
+      "source": "USGS gauge record and post-event third-party verification",
+      "confirmation_days": 5
+    },
+    "payout": {
+      "name": "Flood cash payout",
+      "structure": "Binary payout equal to selected coverage limit when the trigger is confirmed.",
+      "cap": 75000
+    },
+    "not_covered": [
+      "Physical damage above the fixed payout",
+      "Flooding below the 18 inch trigger threshold",
+      "Losses at locations not listed on the policy",
+      "Any difference between actual loss and fixed payout"
+    ],
+    "correlation": "Cat-correlated flood peril; one river event may trigger many nearby policies.",
+    "adverse_selection": "Restaurants with known near-miss flooding or poor mitigation are most likely to over-select."
+  },
+  "exposure": {
+    "unit": "insured location",
+    "base_unit": "$1,000 of selected payout limit",
+    "description": "One commercial restaurant location with a selected fixed payout limit."
+  },
+  "rating": {
+    "variables": [
+      {
+        "name": "flood_zone",
+        "label": "Flood zone",
+        "type": "select",
+        "explanation": "Current FEMA flood zone at the insured location."
+      },
+      {
+        "name": "gauge_distance",
+        "label": "Distance to trigger gauge",
+        "type": "number",
+        "explanation": "Miles from the insured location to the named USGS gauge."
+      },
+      {
+        "name": "prior_event_free_years",
+        "label": "Years since prior trigger event",
+        "type": "number",
+        "explanation": "Completed years without an event that would have triggered payout."
+      },
+      {
+        "name": "coverage_limit",
+        "label": "Selected payout limit",
+        "type": "currency",
+        "explanation": "Fixed cash payout requested by the insured."
+      }
+    ],
+    "base_rate": 0.187,
+    "formula": "coverage_limit * base_rate * flood_zone_factor * gauge_distance_factor * prior_event_factor",
+    "minimum_premium": 2500
+  },
+  "pricing": {
+    "frequency": 0.08,
+    "severity": 75000,
+    "target_loss_ratio": 0.55,
+    "expense_load": 0.25,
+    "profit_margin": 0.05,
+    "round_premium_to": 500,
+    "basis": "Illustrative 40-year gauge analogue from the factory reference example; replace with verified gauge study before binding."
+  },
+  "underwriting": {
+    "eligible_risks": [
+      "Commercial restaurant locations",
+      "Selected payout limit from $25,000 to $75,000",
+      "Named USGS gauge within underwriting tolerance",
+      "No trigger event in the prior 3 years unless reviewed by underwriting"
+    ],
+    "guardrails": [
+      "Escalate if requested limit exceeds $75,000",
+      "Decline if no credible third-party trigger source exists",
+      "Escalate if the location has triggered in the prior 3 years",
+      "Cap any single MSA at 20% of portfolio GWP until aggregation modeling is complete"
+    ]
+  },
+  "anchor_policy": {
+    "id": "riverfront-restaurant-chicago",
+    "name": "Riverfront Restaurant - Chicago, IL",
+    "rating_inputs": {
+      "flood_zone": "AE",
+      "gauge_distance": 0.8,
+      "prior_event_free_years": 5,
+      "coverage_limit": 75000
+    },
+    "coverage": {
+      "limit": 75000,
+      "payout": 75000
+    },
+    "scenario": "Flood depth reaches 19 inches at the named gauge; the customer receives $75,000 within 5 business days after trigger confirmation."
+  },
+  "artifacts": {
+    "anchor_policy_id": "riverfront-restaurant-chicago",
+    "required": [
+      "policyholder_explainer",
+      "internal_pricing_memo",
+      "broker_enablement_sheet",
+      "quick_quote_framework",
+      "reinsurance_submission_brief"
+    ]
+  },
+  "adapters": {
+    "socotra": {
+      "enabled": true,
+      "reference_target": "socotra product configuration draft"
+    }
+  }
+}

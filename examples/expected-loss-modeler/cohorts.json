@@ -1,0 +1,44 @@
+[
+  {
+    "name": "Tier 1 - Moderate River Exposure",
+    "color": "#185FA5",
+    "baseFreq": 5.0,
+    "fTrend": 1.05,
+    "fMix": 0.95,
+    "fCred": 1.0,
+    "sevBase": 35000,
+    "sTrend": 1.05,
+    "sDev": 0.95,
+    "sCred": 1.0,
+    "sevSD": 22000,
+    "sdist": "lognormal"
+  },
+  {
+    "name": "Tier 2 - Mapped Flood Zone",
+    "color": "#0F6E56",
+    "baseFreq": 8.0,
+    "fTrend": 1.05,
+    "fMix": 0.95,
+    "fCred": 1.0,
+    "sevBase": 75000,
+    "sTrend": 1.05,
+    "sDev": 0.95,
+    "sCred": 1.0,
+    "sevSD": 50000,
+    "sdist": "lognormal"
+  },
+  {
+    "name": "Tier 3 - High Concentration Flood Corridor",
+    "color": "#993C1D",
+    "baseFreq": 12.0,
+    "fTrend": 1.08,
+    "fMix": 1.0,
+    "fCred": 0.9,
+    "sevBase": 100000,
+    "sTrend": 1.07,
+    "sDev": 1.0,
+    "sCred": 0.9,
+    "sevSD": 90000,
+    "sdist": "pareto"
+  }
+]

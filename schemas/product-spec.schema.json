@@ -1,0 +1,158 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://github.com/glennotypeTCG/insurance-product-factory/schemas/product-spec.schema.json",
+  "title": "Insurance Product Factory Product Spec",
+  "type": "object",
+  "required": [
+    "product",
+    "risk",
+    "exposure",
+    "rating",
+    "pricing",
+    "underwriting",
+    "anchor_policy",
+    "artifacts",
+    "adapters"
+  ],
+  "properties": {
+    "product": {
+      "type": "object",
+      "required": ["id", "name", "positioning", "policy_term"],
+      "properties": {
+        "id": { "type": "string", "pattern": "^[a-z0-9-]+$" },
+        "name": { "type": "string", "minLength": 3 },
+        "positioning": { "type": "string", "minLength": 10 },
+        "policy_term": { "type": "string" }
+      }
+    },
+    "risk": {
+      "type": "object",
+      "required": ["financial_loss", "trigger", "payout", "not_covered", "correlation", "adverse_selection"],
+      "properties": {
+        "financial_loss": { "type": "string" },
+        "trigger": {
+          "type": "object",
+          "required": ["definition", "source", "confirmation_days"],
+          "properties": {
+            "definition": { "type": "string" },
+            "source": { "type": "string" },
+            "confirmation_days": { "type": "integer", "minimum": 0 }
+          }
+        },
+        "payout": {
+          "type": "object",
+          "required": ["name", "structure", "cap"],
+          "properties": {
+            "name": { "type": "string" },
+            "structure": { "type": "string" },
+            "cap": { "type": "number", "minimum": 0 }
+          }
+        },
+        "not_covered": {
+          "type": "array",
+          "minItems": 1,
+          "items": { "type": "string" }
+        },
+        "correlation": { "type": "string" },
+        "adverse_selection": { "type": "string" }
+      }
+    },
+    "exposure": {
+      "type": "object",
+      "required": ["unit", "base_unit", "description"],
+      "properties": {
+        "unit": { "type": "string" },
+        "base_unit": { "type": "string" },
+        "description": { "type": "string" }
+      }
+    },
+    "rating": {
+      "type": "object",
+      "required": ["variables", "base_rate", "formula", "minimum_premium"],
+      "properties": {
+        "variables": {
+          "type": "array",
+          "minItems": 3,
+          "maxItems": 6,
+          "items": {
+            "type": "object",
+            "required": ["name", "label", "type", "explanation"],
+            "properties": {
+              "name": { "type": "string", "pattern": "^[a-z0-9_]+$" },
+              "label": { "type": "string" },
+              "type": { "type": "string", "enum": ["number", "currency", "select", "boolean"] },
+              "explanation": { "type": "string" }
+            }
+          }
+        },
+        "base_rate": { "type": "number", "minimum": 0 },
+        "formula": { "type": "string" },
+        "minimum_premium": { "type": "number", "minimum": 0 }
+      }
+    },
+    "pricing": {
+      "type": "object",
+      "required": ["frequency", "severity", "target_loss_ratio", "expense_load", "profit_margin", "round_premium_to"],
+      "properties": {
+        "frequency": { "type": "number", "minimum": 0, "maximum": 1 },
+        "severity": { "type": "number", "minimum": 0 },
+        "target_loss_ratio": { "type": "number", "exclusiveMinimum": 0, "maximum": 1 },
+        "expense_load": { "type": "number", "minimum": 0, "maximum": 1 },
+        "profit_margin": { "type": "number", "minimum": 0, "maximum": 1 },
+        "round_premium_to": { "type": "integer", "minimum": 1 },
+        "basis": { "type": "string" }
+      }
+    },
+    "underwriting": {
+      "type": "object",
+      "required": ["eligible_risks", "guardrails"],
+      "properties": {
+        "eligible_risks": { "type": "array", "items": { "type": "string" } },
+        "guardrails": { "type": "array", "items": { "type": "string" } }
+      }
+    },
+    "anchor_policy": {
+      "type": "object",
+      "required": ["id", "name", "rating_inputs", "coverage", "scenario"],
+      "properties": {
+        "id": { "type": "string" },
+        "name": { "type": "string" },
+        "rating_inputs": { "type": "object" },
+        "coverage": {
+          "type": "object",
+          "required": ["limit", "payout"],
+          "properties": {
+            "limit": { "type": "number", "exclusiveMinimum": 0 },
+            "payout": { "type": "number", "exclusiveMinimum": 0 }
+          }
+        },
+        "scenario": { "type": "string" }
+      }
+    },
+    "artifacts": {
+      "type": "object",
+      "required": ["anchor_policy_id", "required"],
+      "properties": {
+        "anchor_policy_id": { "type": "string" },
+        "required": {
+          "type": "array",
+          "items": { "type": "string" }
+        }
+      }
+    },
+    "adapters": {
+      "type": "object",
+      "required": ["socotra"],
+      "properties": {
+        "socotra": {
+          "type": "object",
+          "required": ["enabled", "reference_target"],
+          "properties": {
+            "enabled": { "type": "boolean" },
+            "reference_target": { "type": "string" }
+          }
+        }
+      }
+    }
+  }
+}
