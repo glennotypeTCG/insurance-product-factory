@@ -1,0 +1,76 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://insproductfactory.local/schemas/intake-audit-event.schema.json",
+  "title": "Insurance Product Factory Intake Audit Event",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "event_id",
+    "event_type",
+    "occurred_at",
+    "session_id",
+    "flow_version"
+  ],
+  "properties": {
+    "event_id": {"type": "string", "minLength": 1},
+    "event_type": {
+      "type": "string",
+      "enum": [
+        "initial_acknowledgment",
+        "estimate_shown",
+        "opt_out",
+        "presentation_authorized",
+        "returned_terms_diff_decision"
+      ]
+    },
+    "occurred_at": {"type": "string", "format": "date-time"},
+    "session_id": {"type": "string", "minLength": 1},
+    "user_id": {"type": ["string", "null"]},
+    "flow_version": {"const": "2.1"},
+    "disclosure_version_hash": {"type": ["string", "null"]},
+    "disclosure_text": {"type": ["string", "null"]},
+    "model_version": {"type": ["string", "null"]},
+    "estimate": {
+      "type": ["object", "null"],
+      "additionalProperties": false,
+      "properties": {
+        "currency": {"type": "string", "minLength": 3, "maxLength": 3},
+        "low": {"type": "number", "minimum": 0},
+        "high": {"type": "number", "minimum": 0}
+      },
+      "required": ["currency", "low", "high"]
+    },
+    "spec_version": {"type": ["string", "null"]},
+    "recipients": {
+      "type": ["array", "null"],
+      "items": {"type": "string", "minLength": 1}
+    },
+    "diff_decision": {
+      "type": ["string", "null"],
+      "enum": ["accepted", "declined", "no_decision", null]
+    },
+    "metadata": {"type": "object"}
+  },
+  "allOf": [
+    {
+      "if": {"properties": {"event_type": {"const": "initial_acknowledgment"}}},
+      "then": {"required": ["disclosure_version_hash", "disclosure_text"]}
+    },
+    {
+      "if": {"properties": {"event_type": {"const": "estimate_shown"}}},
+      "then": {"required": ["model_version", "estimate", "disclosure_text"]}
+    },
+    {
+      "if": {"properties": {"event_type": {"const": "opt_out"}}},
+      "then": {"required": ["estimate"]}
+    },
+    {
+      "if": {"properties": {"event_type": {"const": "presentation_authorized"}}},
+      "then": {"required": ["spec_version", "recipients", "disclosure_version_hash"]}
+    },
+    {
+      "if": {"properties": {"event_type": {"const": "returned_terms_diff_decision"}}},
+      "then": {"required": ["diff_decision", "spec_version"]}
+    }
+  ]
+}
